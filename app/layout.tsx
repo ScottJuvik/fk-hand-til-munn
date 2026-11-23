@@ -12,6 +12,8 @@ import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth"
 import { INTRO_SEEN_SCRIPT } from "@/lib/intro-seen"
 import { Analytics } from "@vercel/analytics/next"
 import { SITE_NAME, SITE_URL } from "@/lib/site"
+import { CHRISTMAS_THEME_ENABLED } from "@/lib/christmas"
+import { Snowfall } from "@/components/christmas/snowfall"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -62,6 +64,7 @@ export default async function RootLayout({
               <main>{children}</main>
               <Footer />
               <Toaster />
+              {CHRISTMAS_THEME_ENABLED && <Snowfall />}
             </ScrollToTop>
           </ThemeProvider>
         </AuthProvider>
