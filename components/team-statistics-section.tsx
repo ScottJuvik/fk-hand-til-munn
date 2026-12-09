@@ -1,6 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Trophy, Calendar, Clock, ArrowUp, ArrowDown, Minus } from "lucide-react"
 import type { TeamStats, TopScorer } from "@/actions/get-team-statistics"
+import { CHRISTMAS_THEME_ENABLED } from "@/lib/christmas"
+import { LightsHeading } from "@/components/christmas/festive-heading"
+import { SnowCap, SnowRamp, Icicles } from "@/components/christmas/snow-decor"
 
 interface TeamStatisticsSectionProps {
   teamStats: TeamStats
@@ -12,34 +15,46 @@ export function TeamStatisticsSection({ teamStats, topScorers, leagueName }: Tea
   return (
     <section id="stats" className="py-16 bg-black text-white">
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl font-bold text-center mb-2">TEAM STATS</h2>
+        {CHRISTMAS_THEME_ENABLED ? (
+          <LightsHeading className="mb-2">TEAM STATS</LightsHeading>
+        ) : (
+          <h2 className="text-3xl font-bold text-center mb-2">TEAM STATS</h2>
+        )}
         {leagueName && <p className="text-center text-gray-400 mb-8">Based on {leagueName} performance</p>}
 
         {/* Match Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
-          <Card className="bg-white/10 border-none text-white">
-            <CardContent className="p-6 flex flex-col items-center">
+          <Card className="relative bg-white/10 border-none text-white">
+            {CHRISTMAS_THEME_ENABLED && <SnowCap />}
+            {CHRISTMAS_THEME_ENABLED && <SnowRamp peak={0.42} />}
+            <CardContent className={`relative p-6 flex flex-col items-center ${CHRISTMAS_THEME_ENABLED ? "pb-12" : ""}`}>
               <Calendar className="h-8 w-8 mb-2 text-gray-300" />
               <div className="text-4xl font-bold mb-2">{teamStats.matchesPlayed}</div>
               <div className="text-sm uppercase text-gray-300 text-center">Matches Played</div>
             </CardContent>
           </Card>
-          <Card className="bg-white/10 border-none text-white">
-            <CardContent className="p-6 flex flex-col items-center">
+          <Card className="relative bg-white/10 border-none text-white">
+            {CHRISTMAS_THEME_ENABLED && <SnowCap />}
+            {CHRISTMAS_THEME_ENABLED && <SnowRamp peak={0.36} flip />}
+            <CardContent className={`relative p-6 flex flex-col items-center ${CHRISTMAS_THEME_ENABLED ? "pb-12" : ""}`}>
               <Trophy className="h-8 w-8 mb-2 text-green-400" />
               <div className="text-4xl font-bold mb-2 text-green-400">{teamStats.wins}</div>
               <div className="text-sm uppercase text-gray-300">Wins</div>
             </CardContent>
           </Card>
-          <Card className="bg-white/10 border-none text-white">
-            <CardContent className="p-6 flex flex-col items-center">
+          <Card className="relative bg-white/10 border-none text-white">
+            {CHRISTMAS_THEME_ENABLED && <SnowCap />}
+            {CHRISTMAS_THEME_ENABLED && <SnowRamp peak={0.4} />}
+            <CardContent className={`relative p-6 flex flex-col items-center ${CHRISTMAS_THEME_ENABLED ? "pb-12" : ""}`}>
               <Minus className="h-8 w-8 mb-2 text-orange-400" />
               <div className="text-4xl font-bold mb-2 text-orange-400">{teamStats.draws}</div>
               <div className="text-sm uppercase text-gray-300">Draws</div>
             </CardContent>
           </Card>
-          <Card className="bg-white/10 border-none text-white">
-            <CardContent className="p-6 flex flex-col items-center">
+          <Card className="relative bg-white/10 border-none text-white">
+            {CHRISTMAS_THEME_ENABLED && <SnowCap />}
+            {CHRISTMAS_THEME_ENABLED && <SnowRamp peak={0.45} flip />}
+            <CardContent className={`relative p-6 flex flex-col items-center ${CHRISTMAS_THEME_ENABLED ? "pb-12" : ""}`}>
               <ArrowDown className="h-8 w-8 mb-2 text-red-400" />
               <div className="text-4xl font-bold mb-2 text-red-400">{teamStats.losses}</div>
               <div className="text-sm uppercase text-gray-300">Losses</div>
@@ -50,11 +65,13 @@ export function TeamStatisticsSection({ teamStats, topScorers, leagueName }: Tea
         {/* Goal Stats & Top Scorers */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Goal Statistics */}
-          <Card className="bg-white/10 border-none text-white">
-            <CardHeader>
+          <Card className="relative overflow-hidden bg-white/10 border-none text-white">
+            {CHRISTMAS_THEME_ENABLED && <Icicles />}
+            {CHRISTMAS_THEME_ENABLED && <SnowRamp peak={0.35} />}
+            <CardHeader className="relative">
               <CardTitle className="text-xl font-bold text-center">Goal Statistics</CardTitle>
             </CardHeader>
-            <CardContent className="p-6">
+            <CardContent className={`relative p-6 ${CHRISTMAS_THEME_ENABLED ? "pb-16" : ""}`}>
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
                   <div className="flex items-center">
@@ -92,11 +109,13 @@ export function TeamStatisticsSection({ teamStats, topScorers, leagueName }: Tea
           </Card>
 
           {/* Top Scorers */}
-          <Card className="bg-white/10 border-none text-white">
-            <CardHeader>
+          <Card className="relative overflow-hidden bg-white/10 border-none text-white">
+            {CHRISTMAS_THEME_ENABLED && <Icicles />}
+            {CHRISTMAS_THEME_ENABLED && <SnowRamp peak={0.13} flip />}
+            <CardHeader className="relative">
               <CardTitle className="text-xl font-bold text-center">Top Scorers</CardTitle>
             </CardHeader>
-            <CardContent className="p-6">
+            <CardContent className={`relative p-6 ${CHRISTMAS_THEME_ENABLED ? "pb-16" : ""}`}>
               <div className="space-y-4">
                 {topScorers.slice(0, 5).map((scorer, index) => (
                   <div key={scorer.id} className="flex items-center justify-between gap-3">

@@ -7,6 +7,9 @@ import { Card, CardContent } from "@/components/ui/card"
 import { getUpcomingMatches } from "@/actions/get-league-data"
 import { getDominantColor } from "@/utils/dominant-color"
 import { TeamGrungeBackdrop } from "@/components/team-grunge-backdrop"
+import { CHRISTMAS_THEME_ENABLED } from "@/lib/christmas"
+import { NyttarsbordMatch } from "@/components/christmas/nyttarsbord-match"
+import { ChristmasLoader } from "@/components/christmas/christmas-loader"
 
 interface UpcomingMatchProps {
   leagueId?: number
@@ -70,6 +73,10 @@ export function UpcomingMatch({ leagueId, teamId = 1 }: UpcomingMatchProps) {
     }
   }, [nextMatch, teamId])
 
+  if (loading && CHRISTMAS_THEME_ENABLED) {
+    return <ChristmasLoader label="Loading upcoming match" fullScreen={false} />
+  }
+
   if (loading) {
     return (
       <Card className="w-full mx-auto">
@@ -82,6 +89,10 @@ export function UpcomingMatch({ leagueId, teamId = 1 }: UpcomingMatchProps) {
         </CardContent>
       </Card>
     )
+  }
+
+  if (!nextMatch && CHRISTMAS_THEME_ENABLED) {
+    return <NyttarsbordMatch />
   }
 
   if (!nextMatch) {

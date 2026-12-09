@@ -6,6 +6,9 @@ import { Menu, X, LogIn, LogOut, Music, Home, Users, BarChart3, UserRound, Shiel
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { useAuth } from "@/components/auth-provider"
+import { CHRISTMAS_THEME_ENABLED } from "@/lib/christmas"
+import { ChristmasLights } from "@/components/christmas/christmas-lights"
+import { SantaHatSvg } from "@/components/christmas/santa-hat"
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -16,11 +19,16 @@ export default function Navbar() {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center">
-            <img
-              src="/logos/club/htm-logo.jpg"
-              alt="FK Hånd til Munn Logo"
-              className="h-8 w-8 rounded-full object-cover mr-2"
-            />
+            <span className="relative mr-2">
+              <img
+                src="/logos/club/htm-logo.jpg"
+                alt="FK Hånd til Munn Logo"
+                className="h-8 w-8 rounded-full object-cover"
+              />
+              {CHRISTMAS_THEME_ENABLED && (
+                <SantaHatSvg className="absolute -top-3 left-1.5 w-7 rotate-[18deg]" />
+              )}
+            </span>
             <span className="font-bold text-xl">FK HÅND TIL MUNN</span>
           </Link>
 
@@ -173,6 +181,7 @@ export default function Navbar() {
           </div>
         </nav>
       </div>
+      {CHRISTMAS_THEME_ENABLED && <ChristmasLights />}
     </header>
   )
 }

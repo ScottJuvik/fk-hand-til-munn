@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
+import { Button } from "@/components/ui/button"
 import type { TeamStanding, MatchData } from "@/actions/get-league-data"
 import { EnhancedLeagueTable } from "./enhanced-league-table"
 import { useSwipe } from "@/hooks/use-swipe"
@@ -146,22 +147,18 @@ export function EnhancedLeagueCarousel({ leagues, ourTeam, onLeagueChange }: Enh
       <div className="relative">
         {/* Arrows stay put (level with the league name) while the leagues slide underneath them. */}
         <div className="absolute right-0 top-2.5 z-10 flex space-x-2">
-          <button
-            onClick={goToPrevious}
-            disabled={activeIndex === 0}
-            className="p-2 rounded-full bg-gray-100 disabled:opacity-50"
-            aria-label="Previous league"
-          >
-            <ChevronLeft size={20} />
-          </button>
-          <button
+          <Button variant="ghost" size="icon" onClick={goToPrevious} disabled={activeIndex === 0} aria-label="Previous league">
+            <ChevronLeft className="h-4 w-4" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={goToNext}
             disabled={activeIndex === filteredLeagues.length - 1}
-            className="p-2 rounded-full bg-gray-100 disabled:opacity-50"
             aria-label="Next league"
           >
-            <ChevronRight size={20} />
-          </button>
+            <ChevronRight className="h-4 w-4" />
+          </Button>
         </div>
 
         {/* Every league sits side by side on a track; switching slides the whole

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Trophy, Users, Calendar } from "lucide-react";
 import { ValueCard } from "@/components/value-card";
+import { XMAS_SKY } from "@/lib/christmas";
 
 export const metadata: Metadata = {
   title: "About Us | FK Hånd til Munn",
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen">
+    <div className={`min-h-screen ${XMAS_SKY}`}>
       {/* Hero Section */}
       <section className="relative h-[50vh] bg-black">
         <div className="absolute inset-0 opacity-60"></div>

@@ -102,3 +102,329 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* ---- Christmas theme (components/christmas) ---- */
+@keyframes christmas-bulb-glow {
+  0%, 100% { opacity: 1; box-shadow: 0 0 4px 1px currentColor, 0 2px 12px 2px currentColor; }
+  50% { opacity: 0.45; box-shadow: 0 0 2px 0 currentColor; }
+}
+.christmas-bulb {
+  animation: christmas-bulb-glow 2s ease-in-out infinite;
+}
+
+/* Flies across in the first half of the loop, then waits off screen */
+@keyframes sleigh-flight {
+  0% { transform: translate(-110%, 40px) rotate(-6deg); }
+  25% { transform: translate(30vw, 10px) rotate(-3deg); }
+  50% { transform: translate(110vw, -20px) rotate(-8deg); }
+  100% { transform: translate(110vw, -20px) rotate(-8deg); }
+}
+.sleigh-flight {
+  animation: sleigh-flight 28s linear 3s infinite;
+  transform: translate(-110%, 40px);
+}
+
+@keyframes reindeer-gallop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+.reindeer-gallop {
+  animation: reindeer-gallop 0.5s ease-in-out infinite;
+}
+
+@keyframes rudolph-nose {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #ff3b30); }
+  50% { opacity: 0.6; filter: none; }
+}
+.rudolph-nose {
+  animation: rudolph-nose 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-bulb, .reindeer-gallop, .rudolph-nose { animation: none; }
+}
+
+@keyframes ornament-swing {
+  0%, 100% { transform: rotate(4deg); }
+  50% { transform: rotate(-4deg); }
+}
+.ornament-swing {
+  transform-origin: top center;
+  animation: ornament-swing 3s ease-in-out infinite;
+}
+@keyframes ornament-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.75; transform: scale(0.9); }
+}
+.ornament-twinkle {
+  animation: ornament-twinkle 1.8s ease-in-out infinite;
+}
+@keyframes snowman-wave {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-18deg); }
+}
+.snowman-wave {
+  animation: snowman-wave 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ornament-swing, .ornament-twinkle, .snowman-wave { animation: none; }
+}
+
+/* "God Jul!" in the hero: letters bob in a wave while a gold shine sweeps across */
+@keyframes greeting-bounce {
+  0%, 60%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-10px) rotate(-4deg); }
+}
+@keyframes god-jul-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.god-jul-shimmer {
+  background-image: linear-gradient(100deg, #b8902a 0%, #f6d55c 30%, #fff6d1 45%, #f6d55c 60%, #b8902a 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.greeting-letter {
+  animation: greeting-bounce 2.2s ease-in-out infinite, god-jul-shimmer 4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .greeting-letter { animation: none; }
+}
+
+/* Trophy thief (components/christmas/trophy-thief.tsx) */
+@keyframes thief-leg {
+  0%, 100% { transform: rotate(14deg); }
+  50% { transform: rotate(-14deg); }
+}
+.thief-leg { animation: thief-leg 0.9s ease-in-out infinite; }
+.thief-leg-fast { animation: thief-leg 0.22s linear infinite; }
+@keyframes thief-sneak {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-4px) rotate(-1deg); }
+}
+.thief-sneak { animation: thief-sneak 0.45s ease-in-out infinite; }
+@keyframes thief-scurry {
+  0%, 100% { transform: translateY(0) rotate(-12deg); }
+  50% { transform: translateY(-6px) rotate(-9deg); }
+}
+.thief-scurry { animation: thief-scurry 0.18s linear infinite; }
+@keyframes thief-trophy-shine {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(246,213,92,0.5)); }
+  50% { filter: drop-shadow(0 0 9px rgba(246,213,92,1)); }
+}
+.thief-trophy-shine { animation: thief-trophy-shine 1.6s ease-in-out infinite; }
+@keyframes thief-tag-swing {
+  0%, 100% { transform: rotate(10deg); }
+  50% { transform: rotate(-6deg); }
+}
+.thief-tag-swing { animation: thief-tag-swing 0.9s ease-in-out infinite; }
+
+/* Christmas loader (components/christmas/christmas-loader.tsx) */
+@keyframes loader-ball {
+  0%, 100% { transform: translateY(0) rotate(-8deg); animation-timing-function: ease-in; }
+  50% { transform: translateY(34px) rotate(8deg) scaleY(0.92); animation-timing-function: ease-out; }
+}
+.loader-ball { animation: loader-ball 0.9s infinite; }
+@keyframes loader-shadow {
+  0%, 100% { transform: scaleX(0.55); opacity: 0.5; }
+  50% { transform: scaleX(1); opacity: 1; }
+}
+.loader-shadow { animation: loader-shadow 0.9s infinite; }
+@keyframes loader-flake {
+  0% { transform: translateY(-8px) rotate(0deg); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(90px) rotate(180deg); opacity: 0; }
+}
+.loader-flake { font-size: 11px; animation: loader-flake 1.8s linear infinite; }
+@keyframes loader-message {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.loader-message { animation: loader-message 0.35s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-ball, .loader-shadow, .loader-flake, .loader-message { animation: none; }
+}
+
+/* Hanging sign heading sways a little */
+@keyframes sign-sway {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50% { transform: rotate(1.2deg); }
+}
+.sign-sway { transform-origin: top center; animation: sign-sway 4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sign-sway { animation: none; }
+}
+
+/* ---- Christmas palette ----
+   <html class="christmas"> (app/layout.tsx, behind CHRISTMAS_THEME_ENABLED)
+   recolours the site: pine green where it was black, and a deep red navbar
+   with a green button. Light sections keep their white and grey. */
+html.christmas {
+  --xmas-pine: #0f2b1d;
+  --xmas-pine-dark: #0a2016;
+  --xmas-pine-light: #1c4a32;
+  --xmas-red: #8b1a1a;
+  --xmas-red-dark: #651111;
+  --primary: 0 69% 33%;
+  --ring: 0 69% 33%;
+}
+html.christmas .bg-black { background-color: var(--xmas-pine); }
+/* The footer and team stats stay black */
+html.christmas footer.bg-black,
+html.christmas #stats.bg-black { background-color: #000; }
+html.christmas .bg-gray-900 { background-color: var(--xmas-pine-dark); }
+html.christmas .bg-gray-800 { background-color: var(--xmas-pine-light); }
+html.christmas .hover\:bg-gray-800:hover { background-color: var(--xmas-pine-light); }
+
+/* Navbar: deep red bar, light links, green button */
+html.christmas header.sticky {
+  background-color: var(--xmas-red);
+  background-image: linear-gradient(180deg, #a12020, var(--xmas-red));
+  border-color: var(--xmas-red-dark);
+}
+html.christmas header.sticky > .container { color: #fff; }
+html.christmas header.sticky > .container .text-gray-700 { color: #fde7e7; }
+html.christmas header.sticky > .container .hover\:text-black:hover { color: #fff; }
+html.christmas header.sticky > .container .text-black { color: #fff; }
+html.christmas header.sticky > .container .bg-black {
+  background-color: var(--xmas-pine);
+  color: #fff;
+  font-weight: 700;
+}
+html.christmas header.sticky > .container .bg-black:hover { background-color: var(--xmas-pine-light); }
+
+/* Side decorations on light sections (components/christmas/side-decor.tsx) */
+@keyframes side-twinkle {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px currentColor); }
+  50% { opacity: 0.35; filter: none; }
+}
+.side-twinkle { animation: side-twinkle 1.8s ease-in-out infinite; }
+@keyframes side-glow {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  20% { opacity: 0.55; }
+  80% { opacity: 0.4; }
+  100% { transform: translateY(-260px) scale(1.15); opacity: 0; }
+}
+.side-glow { filter: blur(3px); opacity: 0; animation: side-glow 16s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .side-twinkle, .side-glow { animation: none; }
+  .side-glow { opacity: 0.2; }
+}
+
+/* "Blåtime": the home page sections between team stats and values share one
+   winter-twilight sky, black at the top (meeting team stats) through deep
+   navy to a lighter blue horizon behind the treeline (components/christmas/blatime.tsx). */
+.blatime {
+  background: linear-gradient(180deg, #000 0%, #050d22 10%, #0b1d45 30%, #163370 55%, #24498a 78%, #3a64a3 100%);
+}
+.blatime > section { background: transparent; }
+.blatime .text-gray-500,
+.blatime .text-gray-600 { color: #c3d2ea; }
+.blatime table { color: #111827; }
+.blatime .border-gray-200 {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+.blatime .rounded-full.bg-gray-300 { background-color: rgba(255, 255, 255, 0.35); }
+.blatime .rounded-full.bg-black { background-color: #fff; }
+@keyframes twilight-star {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 0.25; }
+}
+.twilight-star { animation: twilight-star 3s ease-in-out infinite; box-shadow: 0 0 4px rgba(255, 255, 255, 0.8); }
+@media (prefers-reduced-motion: reduce) {
+  .twilight-star { animation: none; }
+}
+
+/* The same twilight sky on the other pages (class from XMAS_SKY in
+   lib/christmas.ts). Fixed to the viewport so long pages keep the same sky,
+   with a few still stars near the top. Text straight on the sky turns light;
+   text inside white cards and tables stays dark. */
+html .xmas-sky {
+  color: #fff;
+  background-color: #0b1d45;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 6%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 21% 14%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1.5px 1.5px at 37% 4%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 52% 11%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(2px 2px at 66% 7%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 79% 16%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1.5px 1.5px at 91% 5%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 14% 24%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 44% 22%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 86% 26%, rgba(255,255,255,0.6), transparent),
+    linear-gradient(180deg, #000 0%, #050d22 12%, #0b1d45 35%, #163370 62%, #24498a 85%, #3a64a3 100%);
+  background-attachment: fixed;
+}
+.xmas-sky > section.bg-white,
+.xmas-sky > section.bg-gray-50,
+.xmas-sky > section.bg-gray-100 { background: transparent; }
+.xmas-sky :is(.text-black, .text-gray-900, .text-gray-800) { color: #fff; }
+.xmas-sky :is(.text-gray-700, .text-gray-600, .text-gray-500) { color: #c3d2ea; }
+.xmas-sky :is(.bg-white, .bg-card, .bg-background, .bg-gray-50, .bg-gray-100, table):not(section) { color: #111827; }
+.xmas-sky :is(.bg-white, .bg-card, .bg-background, .bg-gray-50, .bg-gray-100, table):not(section) :is(.text-black, .text-gray-900) { color: #111827; }
+.xmas-sky :is(.bg-white, .bg-card, .bg-background, .bg-gray-50, .bg-gray-100, table):not(section) .text-gray-800 { color: #1f2937; }
+.xmas-sky :is(.bg-white, .bg-card, .bg-background, .bg-gray-50, .bg-gray-100, table):not(section) .text-gray-700 { color: #374151; }
+.xmas-sky :is(.bg-white, .bg-card, .bg-background, .bg-gray-50, .bg-gray-100, table):not(section) .text-gray-600 { color: #4b5563; }
+.xmas-sky :is(.bg-white, .bg-card, .bg-background, .bg-gray-50, .bg-gray-100, table):not(section) .text-gray-500 { color: #6b7280; }
+/* Native form controls keep their white box, so they need dark text. */
+.xmas-sky :is(select, input, textarea) { color: #111827; }
+
+/* Sleigh crash intro (components/christmas/sleigh-crash-intro.tsx) */
+@keyframes sleigh-approach {
+  0% { transform: scale(0.04) rotate(-6deg); }
+  35% { transform: translate(-3vmin, -2vmin) scale(0.16) rotate(5deg); }
+  65% { transform: translate(2vmin, 1vmin) scale(0.42) rotate(-4deg); }
+  85% { transform: scale(1.1) rotate(2deg); }
+  100% { transform: scale(3.2) rotate(0deg); }
+}
+.sleigh-approach {
+  transform-origin: 0 0;
+  animation: sleigh-approach 1.5s cubic-bezier(0.55, 0, 0.9, 0.4) forwards;
+}
+@keyframes snow-streak {
+  0% { transform: translateX(2vmin) scaleX(0.2); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateX(70vmax) scaleX(2.5); opacity: 0; }
+}
+.snow-streak { transform-origin: left center; animation: snow-streak 0.6s ease-in infinite; }
+@keyframes crash-shake {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-14px, 8px) rotate(-0.6deg); }
+  25% { transform: translate(12px, -10px) rotate(0.5deg); }
+  40% { transform: translate(-9px, 6px); }
+  60% { transform: translate(6px, -4px); }
+  80% { transform: translate(-3px, 2px); }
+}
+.crash-shake { animation: crash-shake 0.5s ease-out; }
+@keyframes crash-flash {
+  from { opacity: 0.95; }
+  to { opacity: 0; }
+}
+.crash-flash { animation: crash-flash 0.45s ease-out forwards; pointer-events: none; }
+@keyframes crack-draw {
+  from { stroke-dasharray: 0 400; }
+  to { stroke-dasharray: 400 0; }
+}
+.crack-draw { animation: crack-draw 0.35s ease-out both; }
+@keyframes crash-burst {
+  0% { transform: translate(0, 0) rotate(0) scale(0.4); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--bx), calc(var(--by) + 12vmin)) rotate(var(--br)) scale(1.2); opacity: 0; }
+}
+.crash-burst { animation: crash-burst 0.9s cubic-bezier(0.2, 0.7, 0.4, 1) forwards; }
+@keyframes crash-stars {
+  to { transform: rotate(360deg); }
+}
+.crash-stars { animation: crash-stars 1.2s linear infinite; }
+@keyframes shard-fall {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  15% { transform: translate(calc(var(--dx) * 0.1), -1vh) rotate(calc(var(--rot) * 0.1)); }
+  100% { transform: translate(var(--dx), 115vh) rotate(var(--rot)); opacity: 1; }
+}
+.shard-fall { animation: shard-fall 1.1s cubic-bezier(0.5, 0, 0.9, 0.6) forwards; }

@@ -2,10 +2,19 @@
 
 import Link from "next/link"
 import { Facebook, Instagram, Youtube, Mail, MapPin } from "lucide-react"
+import { CHRISTMAS_THEME_ENABLED } from "@/lib/christmas"
+import { SnowDrift } from "@/components/christmas/snow-drift"
+import { Snowman } from "@/components/christmas/snowman"
 
 export function Footer() {
   return (
-    <footer className="bg-black text-white py-12">
+    <footer className="relative bg-black text-white py-12">
+      {CHRISTMAS_THEME_ENABLED && (
+        <>
+          <SnowDrift />
+          <Snowman className="absolute bottom-full right-[6%] z-10 -mb-1 w-16 md:w-28" />
+        </>
+      )}
       <div className="container mx-auto px-4">
         {/* Three-section layout with centered team name */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">

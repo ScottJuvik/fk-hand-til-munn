@@ -15,6 +15,8 @@ import { startingPlayers, substitutePlayers } from "@/data/players"
 import MatchDetails from "@/components/match-details" // Import the MatchDetails component
 import Loading from "./loading"
 import { LineupMatchHeader, toMatchHeader, type MatchHeader } from "@/components/lineup-match-header"
+import { CHRISTMAS_THEME_ENABLED, XMAS_SKY } from "@/lib/christmas"
+import { NYTTARSBORD_STARTING, NYTTARSBORD_SUBSTITUTES, nyttarsbordMatchHeader } from "@/lib/nyttarsbord-lineup"
 
 // Convert hardcoded player data to the format expected by components
 const convertHardcodedPlayers = (players: any[]): PlayerWithStats[] => {
@@ -77,6 +79,9 @@ export default function LineupPage() {
   const searchParams = useSearchParams()
   const lineupId = searchParams.get("id")
   const matchId = searchParams.get("match")
+  // With the Christmas theme, the plain lineup page shows the Nyttårsbord
+  // lineup instead. Links to a specific lineup or match still work.
+  const showNyttarsbord = CHRISTMAS_THEME_ENABLED && !lineupId && !matchId
 
   const [formation, setFormation] = useState("4-3-3")
   const [loading, setLoading] = useState(true)
@@ -111,6 +116,14 @@ export default function LineupPage() {
   }
 
   useEffect(() => {
+    if (showNyttarsbord) {
+      setFormation("4-4-2")
+      setMatchHeader(nyttarsbordMatchHeader())
+      setStartingPlayersList(NYTTARSBORD_STARTING)
+      setSubstitutePlayersList(NYTTARSBORD_SUBSTITUTES)
+      setLoading(false)
+      return
+    }
     async function fetchLineupData() {
       setLoading(true)
       try {
@@ -285,7 +298,7 @@ export default function LineupPage() {
     }
 
     fetchLineupData()
-  }, [lineupId, matchId])
+  }, [lineupId, matchId, showNyttarsbord])
 
   if (loading) {
     return <Loading />
@@ -293,7 +306,7 @@ export default function LineupPage() {
 
   if (noActiveLineup && matchId) {
     return (
-      <div className="min-h-screen bg-gray-100 py-12">
+      <div className={`min-h-screen bg-gray-100 py-12 ${XMAS_SKY}`}>
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto text-center py-24">
             <h1 className="text-2xl font-bold mb-2">Lineup Not Published Yet</h1>
@@ -309,7 +322,7 @@ export default function LineupPage() {
 
   if (noActiveLineup) {
     return (
-      <div className="min-h-screen bg-gray-100 py-12">
+      <div className={`min-h-screen bg-gray-100 py-12 ${XMAS_SKY}`}>
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto text-center py-24">
             <h1 className="text-2xl font-bold mb-2">No Active Lineup</h1>
@@ -321,7 +334,7 @@ export default function LineupPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 py-12">
+    <div className={`min-h-screen bg-gray-100 py-12 ${XMAS_SKY}`}>
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           {noDataInDatabase && (

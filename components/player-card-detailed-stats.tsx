@@ -88,7 +88,8 @@ export function PlayerCardDetailedStats({ player, badgeStyle, photoSrc, dark = f
           <img
             src={playerImageSrc}
             alt={player.name}
-            className="h-40 w-40 object-cover rounded-lg"
+            // Drinks in the Nyttårsbord lineup are tall cans and bottles: show them whole
+            className={`h-40 w-40 rounded-lg ${(player as PlayerWithStats & { drink_image?: string }).drink_image ? "object-contain" : "object-cover"}`}
             onError={(e) => {
               const img = e.target as HTMLImageElement
               if (photoSrc) {

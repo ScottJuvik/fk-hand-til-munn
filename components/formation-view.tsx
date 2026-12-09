@@ -100,7 +100,13 @@ export function FormationView({ formation, players, substitutes }: FormationView
   }, [players, formation, isMobile])
 
   const PlayerIcon = ({ player, currentPosition }: { player: PlayerWithStats; currentPosition?: string }) => {
-    const playerImageSrc = player.image_url ? `/images/players/${player.image_url.split("/").pop()}` : "/placeholder.svg"
+    // Drinks in the Nyttårsbord lineup (lib/nyttarsbord-lineup.ts) use their own picture.
+    const drinkImage = (player as PlayerWithStats & { drink_image?: string }).drink_image
+    const playerImageSrc = drinkImage
+      ? drinkImage
+      : player.image_url
+        ? `/images/players/${player.image_url.split("/").pop()}`
+        : "/placeholder.svg"
 
     return (
       <div className="flex flex-col items-center">
@@ -108,7 +114,7 @@ export function FormationView({ formation, players, substitutes }: FormationView
           <img
             src={playerImageSrc}
             alt={player.name}
-            className="w-full h-full object-cover"
+            className={drinkImage ? "w-full h-full object-contain p-0.5" : "w-full h-full object-cover"}
             onError={(e) => { (e.target as HTMLImageElement).src = "/placeholder.svg" }}
           />
           {player.shirt_number != null && (

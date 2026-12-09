@@ -2,6 +2,8 @@
 
 import { Spinner } from '@/components/ui/spinner'
 import { cn } from '@/lib/utils'
+import { CHRISTMAS_THEME_ENABLED } from '@/lib/christmas'
+import { ChristmasLoader } from '@/components/christmas/christmas-loader'
 
 interface LoadingSpinnerProps {
   // What is loading, shown after the spinner (e.g. "Loading players").
@@ -11,6 +13,7 @@ interface LoadingSpinnerProps {
 }
 
 export function LoadingSpinner({ label, fullScreen = true }: LoadingSpinnerProps) {
+  if (CHRISTMAS_THEME_ENABLED) return <ChristmasLoader label={label} fullScreen={fullScreen} />
   return (
     <div className={cn('flex items-center justify-center gap-3', fullScreen ? 'min-h-screen' : 'py-6')}>
       <Spinner className="size-8" />
