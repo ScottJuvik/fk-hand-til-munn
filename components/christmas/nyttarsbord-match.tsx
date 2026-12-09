@@ -65,6 +65,12 @@ export function NyttarsbordMatch() {
                   alt="HTM Old Boys"
                   className="w-[86px] h-[86px] sm:w-[110px] sm:h-[110px] md:w-[156px] md:h-[156px] object-contain [filter:sepia(1)_saturate(0.8)_brightness(0.9)]"
                 />
+                {/* A tweed sixpence on the Old Boys crest */}
+                <img
+                  src="/images/christmas/sixpence.webp"
+                  alt=""
+                  className="pointer-events-none absolute left-1/2 top-[-21%] w-[64%] -translate-x-1/2 rotate-[6deg] drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]"
+                />
                 <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 -rotate-6 rounded-sm bg-[#D4AF37] px-2 py-0.5 text-[10px] sm:text-xs font-bold tracking-wider text-black shadow">
                   OLD BOYS
                 </span>

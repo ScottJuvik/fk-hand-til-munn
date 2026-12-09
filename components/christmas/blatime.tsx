@@ -36,25 +36,35 @@ export function Treeline() {
     [896, 76, 40], [930, 96, 50], [968, 64, 36], [1002, 90, 46], [1040, 114, 58], [1082, 72, 40],
     [1116, 98, 50], [1154, 70, 38], [1188, 86, 44],
   ]
+  // Phones get only the first stretch of trees, in a viewBox about as wide as the
+  // screen, so the trees keep their shape instead of being squeezed together.
+  const phoneTrees = trees.filter(([x]) => x < 400)
   return (
     <div aria-hidden="true" className="relative -mt-4 h-24 md:h-32">
-      <svg viewBox="0 0 1200 130" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-        <g fill="#0f271c">
-          {trees.map(([x, h, w], i) => (
-            <path
-              key={i}
-              d={`M${x} ${130 - h} L${x + w * 0.32} ${130 - h * 0.62} L${x + w * 0.16} ${130 - h * 0.62} L${x + w / 2} ${130 - h * 0.3} L${x + w * 0.3} ${130 - h * 0.3} L${x + w * 0.6} 130 L${x - w * 0.6} 130 L${x - w * 0.3} ${130 - h * 0.3} L${x - w / 2} ${130 - h * 0.3} L${x - w * 0.16} ${130 - h * 0.62} L${x - w * 0.32} ${130 - h * 0.62} Z`}
-            />
-          ))}
-          <rect x="0" y="118" width="1200" height="12" />
-        </g>
-        {/* Snow on the tips */}
-        <g fill="#dfe9f5" opacity="0.85">
-          {trees.map(([x, h, w], i) => (
-            <path key={i} d={`M${x} ${130 - h} L${x + w * 0.12} ${130 - h * 0.86} L${x - w * 0.12} ${130 - h * 0.86} Z`} />
-          ))}
-        </g>
-      </svg>
+      <TreeSvg trees={phoneTrees} width={400} className="md:hidden" />
+      <TreeSvg trees={trees} width={1200} className="hidden md:block" />
     </div>
+  )
+}
+
+function TreeSvg({ trees, width, className }: { trees: [number, number, number][]; width: number; className: string }) {
+  return (
+    <svg viewBox={`0 0 ${width} 130`} preserveAspectRatio="none" className={`absolute inset-0 h-full w-full ${className}`}>
+      <g fill="#0f271c">
+        {trees.map(([x, h, w], i) => (
+          <path
+            key={i}
+            d={`M${x} ${130 - h} L${x + w * 0.32} ${130 - h * 0.62} L${x + w * 0.16} ${130 - h * 0.62} L${x + w / 2} ${130 - h * 0.3} L${x + w * 0.3} ${130 - h * 0.3} L${x + w * 0.6} 130 L${x - w * 0.6} 130 L${x - w * 0.3} ${130 - h * 0.3} L${x - w / 2} ${130 - h * 0.3} L${x - w * 0.16} ${130 - h * 0.62} L${x - w * 0.32} ${130 - h * 0.62} Z`}
+          />
+        ))}
+        <rect x="0" y="118" width={width} height="12" />
+      </g>
+      {/* Snow on the tips */}
+      <g fill="#dfe9f5" opacity="0.85">
+        {trees.map(([x, h, w], i) => (
+          <path key={i} d={`M${x} ${130 - h} L${x + w * 0.12} ${130 - h * 0.86} L${x - w * 0.12} ${130 - h * 0.86} Z`} />
+        ))}
+      </g>
+    </svg>
   )
 }
