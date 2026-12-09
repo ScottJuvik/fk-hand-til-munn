@@ -1,6 +1,8 @@
 "use server"
 
+import { cookies } from "next/headers"
 import { createServerSupabaseClient, publicError } from "@/lib/supabase"
+import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth"
 
 // Read-only data for the public pages. These run on the server, so the
 // browser only sees the result, never the query or any database key.
@@ -238,4 +240,17 @@ export async function getMatchSummary({ matchId, lineupId }: { matchId?: number 
   }
 
   return { data: { ...match, opponent_name: opponent.name }, error: null }
+}
+
+/**
+ * Whether the Nyttårsbord card and lineup are revealed (site_settings, toggled
+ * on /admin/lineups). canPreview is true for a logged-in admin, so they can
+ * look at the lineup before it's revealed.
+ */
+export async function getNyttarsbordState(): Promise<{ revealed: boolean; canPreview: boolean }> {
+  const supabase = createServerSupabaseClient()
+  const { data, error } = await supabase.from("site_settings").select("value").eq("key", "nyttarsbord_revealed").maybeSingle()
+  publicError("Loading Nyttårsbord setting", error)
+  const session = await verifySessionToken(cookies().get(SESSION_COOKIE)?.value)
+  return { revealed: (data as { value: unknown } | null)?.value === true, canPreview: session?.role === "admin" }
 }

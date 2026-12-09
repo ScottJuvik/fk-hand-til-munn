@@ -8,7 +8,7 @@ import { getUpcomingMatches } from "@/actions/get-league-data"
 import { getDominantColor } from "@/utils/dominant-color"
 import { TeamGrungeBackdrop } from "@/components/team-grunge-backdrop"
 import { CHRISTMAS_THEME_ENABLED } from "@/lib/christmas"
-import { NyttarsbordMatch } from "@/components/christmas/nyttarsbord-match"
+import { NyttarsbordUpcoming } from "@/components/christmas/nyttarsbord-match"
 import { ChristmasLoader } from "@/components/christmas/christmas-loader"
 
 interface UpcomingMatchProps {
@@ -92,7 +92,7 @@ export function UpcomingMatch({ leagueId, teamId = 1 }: UpcomingMatchProps) {
   }
 
   if (!nextMatch && CHRISTMAS_THEME_ENABLED) {
-    return <NyttarsbordMatch />
+    return <NyttarsbordUpcoming />
   }
 
   if (!nextMatch) {

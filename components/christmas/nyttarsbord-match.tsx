@@ -1,9 +1,12 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { Calendar, MapPin, Clock, ChevronRight } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { TeamGrungeBackdrop } from "@/components/team-grunge-backdrop"
+import { ChristmasLoader } from "@/components/christmas/christmas-loader"
+import { getNyttarsbordState } from "@/actions/public-data"
 
 const OUR_TEAM_LOGO = "/logos/club/htm-logo-official.png"
 // The squad at last year's Nyttårsbord in the klubbhus.
@@ -18,6 +21,47 @@ export function nyttarsbordDate() {
   const now = new Date()
   const year = now.getMonth() >= 6 ? now.getFullYear() + 1 : now.getFullYear()
   return new Date(year, 0, 30).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })
+}
+
+// The upcoming match card in the off-season: the Nyttårsbord once it's
+// revealed on /admin/lineups, a "coming soon" card until then.
+export function NyttarsbordUpcoming() {
+  const [revealed, setRevealed] = useState<boolean | null>(null)
+
+  useEffect(() => {
+    getNyttarsbordState()
+      .then((state) => setRevealed(state.revealed))
+      .catch(() => setRevealed(false))
+  }, [])
+
+  if (revealed === null) return <ChristmasLoader label="Loading upcoming match" fullScreen={false} />
+  return revealed ? <NyttarsbordMatch /> : <ComingSoonMatch />
+}
+
+function ComingSoonMatch() {
+  return (
+    <Card className="w-full mx-auto relative overflow-hidden border-0 bg-gradient-to-r from-black to-gray-800 text-white shadow-[0_1px_2px_rgba(0,0,0,0.5),0_4px_8px_rgba(0,0,0,0.35),0_16px_32px_-8px_rgba(0,0,0,0.55),0_40px_70px_-20px_rgba(0,0,0,0.7)]">
+      <CardContent className="relative p-4 sm:p-6">
+        <div className="text-center">
+          <h3 className="text-base sm:text-lg font-bold text-gray-300">NEXT UP</h3>
+          <p className="mt-1 mb-6 text-3xl sm:text-5xl font-bold tracking-wide text-[#D4AF37] [text-shadow:0_2px_12px_rgba(0,0,0,0.8)]">
+            COMING SOON
+          </p>
+          <div className="flex items-center justify-center gap-6 sm:gap-10 mb-6">
+            <img src={OUR_TEAM_LOGO} alt="FK Hånd til Munn" className="w-[72px] h-[72px] sm:w-[96px] sm:h-[96px] object-contain" />
+            <span className="text-3xl sm:text-5xl font-black text-gray-400">VS</span>
+            <span
+              aria-label="To be revealed"
+              className="flex w-[72px] h-[72px] sm:w-[96px] sm:h-[96px] items-center justify-center text-5xl sm:text-7xl font-black text-[#D4AF37]"
+            >
+              ?
+            </span>
+          </div>
+          <p className="text-sm sm:text-base text-gray-300">More info soon.</p>
+        </div>
+      </CardContent>
+    </Card>
+  )
 }
 
 export function NyttarsbordMatch() {

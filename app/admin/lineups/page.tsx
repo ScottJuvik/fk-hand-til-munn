@@ -22,6 +22,8 @@ import { useToast } from "@/hooks/use-toast"
 import type { Lineup } from "@/types/supabase"
 import { useAuth } from "@/components/auth-provider"
 import { AdminPageHeader } from "@/components/admin/admin-page-header"
+import { NyttarsbordToggle } from "@/components/admin/nyttarsbord-toggle"
+import { CHRISTMAS_THEME_ENABLED } from "@/lib/christmas"
 
 type TeamRef = { name: string; logo_url: string | null } | null
 type LineupRow = Lineup & {
@@ -187,6 +189,8 @@ export default function ManageLineups() {
             </Button>
           }
         />
+
+        {CHRISTMAS_THEME_ENABLED && <NyttarsbordToggle />}
 
         {/* Phones: one card per lineup, teams stacked, so nothing scrolls sideways. */}
         <div className="md:hidden space-y-3">

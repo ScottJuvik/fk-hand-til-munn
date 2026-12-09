@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { FormationView } from "@/components/formation-view"
 import { PitchView } from "@/components/pitch-view"
-import { getLineup, getLineupForMatch, getLineupPlayers } from "@/actions/public-data"
+import { getLineup, getLineupForMatch, getLineupPlayers, getNyttarsbordState } from "@/actions/public-data"
 import type { PlayerWithStats, Lineup } from "@/types/supabase"
 import { Loader2, AlertCircle, Database } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -80,8 +80,11 @@ export default function LineupPage() {
   const lineupId = searchParams.get("id")
   const matchId = searchParams.get("match")
   // With the Christmas theme, the plain lineup page shows the Nyttårsbord
-  // lineup instead. Links to a specific lineup or match still work.
-  const showNyttarsbord = CHRISTMAS_THEME_ENABLED && !lineupId && !matchId
+  // lineup instead, once it's revealed on /admin/lineups (or with
+  // ?preview=nyttarsbord for a logged-in admin). Links to a specific lineup
+  // or match still work.
+  const nyttarsbordCandidate = CHRISTMAS_THEME_ENABLED && !lineupId && !matchId
+  const wantsPreview = searchParams.get("preview") === "nyttarsbord"
 
   const [formation, setFormation] = useState("4-3-3")
   const [loading, setLoading] = useState(true)
@@ -116,15 +119,23 @@ export default function LineupPage() {
   }
 
   useEffect(() => {
-    if (showNyttarsbord) {
+    async function showNyttarsbordIfRevealed() {
+      if (!nyttarsbordCandidate) return false
+      try {
+        const { revealed, canPreview } = await getNyttarsbordState()
+        if (!revealed && !(wantsPreview && canPreview)) return false
+      } catch {
+        return false
+      }
       setFormation("4-4-2")
       setMatchHeader(nyttarsbordMatchHeader())
       setStartingPlayersList(NYTTARSBORD_STARTING)
       setSubstitutePlayersList(NYTTARSBORD_SUBSTITUTES)
       setLoading(false)
-      return
+      return true
     }
     async function fetchLineupData() {
+      if (await showNyttarsbordIfRevealed()) return
       setLoading(true)
       try {
         // Fetch a specific lineup by ID, the active lineup for a match, or the active lineup
@@ -298,7 +309,7 @@ export default function LineupPage() {
     }
 
     fetchLineupData()
-  }, [lineupId, matchId, showNyttarsbord])
+  }, [lineupId, matchId, nyttarsbordCandidate, wantsPreview])
 
   if (loading) {
     return <Loading />
