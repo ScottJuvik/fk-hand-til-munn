@@ -18,6 +18,8 @@ import {
 } from "@/components/ui/card"
 import { useAuth } from "@/components/auth-provider"
 import { LoginParticles } from "@/components/login-particles"
+import { CHRISTMAS_THEME_ENABLED } from "@/lib/christmas"
+import { SantaHatSvg } from "@/components/christmas/santa-hat"
 
 export default function LoginPage() {
   const router = useRouter()
@@ -68,11 +70,16 @@ export default function LoginPage() {
       <LoginParticles />
       <Card className="relative z-10 w-full max-w-md shadow-2xl shadow-black/50">
         <CardHeader className="items-center text-center space-y-3 pb-4">
-          <img
-            src="/logos/club/htm-logo-official.png"
-            alt="FK Hånd til Munn logo"
-            className="h-24 w-24 object-contain"
-          />
+          <div className={`relative ${CHRISTMAS_THEME_ENABLED ? "mt-6" : ""}`}>
+            <img
+              src="/logos/club/htm-logo-official.png"
+              alt="FK Hånd til Munn logo"
+              className="h-24 w-24 object-contain"
+            />
+            {CHRISTMAS_THEME_ENABLED && (
+              <SantaHatSvg className="pointer-events-none absolute left-1 -top-9 w-14 -rotate-[14deg] drop-shadow-md" />
+            )}
+          </div>
           <div className="space-y-1">
             <CardTitle className="text-2xl tracking-wide">FK HÅND TIL MUNN</CardTitle>
             <CardDescription>Log in to access team information</CardDescription>

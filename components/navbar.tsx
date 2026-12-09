@@ -10,16 +10,6 @@ import { CHRISTMAS_THEME_ENABLED } from "@/lib/christmas"
 import { ChristmasLights } from "@/components/christmas/christmas-lights"
 import { SantaHatSvg } from "@/components/christmas/santa-hat"
 
-// The login icon, wearing a small Santa hat while the Christmas theme is on.
-function LoginIcon() {
-  return (
-    <span className="relative mr-2 inline-flex">
-      <LogIn className="h-4 w-4" />
-      {CHRISTMAS_THEME_ENABLED && <SantaHatSvg className="pointer-events-none absolute -left-1 -top-2.5 w-4 -rotate-[14deg]" />}
-    </span>
-  )
-}
-
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const { userRole, logout } = useAuth()
@@ -78,7 +68,7 @@ export default function Navbar() {
             ) : (
               <Button asChild className="bg-black text-white hover:bg-gray-800">
                 <Link href="/login">
-                  <LoginIcon />
+                  <LogIn className="h-4 w-4 mr-2" />
                   Login
                 </Link>
               </Button>
@@ -183,7 +173,7 @@ export default function Navbar() {
                 onClick={() => setIsMenuOpen(false)}
               >
                 <Link href="/login">
-                  <LoginIcon />
+                  <LogIn className="h-4 w-4 mr-2" />
                   Login
                 </Link>
               </Button>
