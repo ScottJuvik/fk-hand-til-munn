@@ -97,6 +97,7 @@ export const NYTTARSBORD_STARTING: DrinkPlayer[] = [
   {
     ...drink(-1, "Tequila Sierra Blanco", "GK", 75, `${DRINKS}/sierra-tequila.webp`, [40, 30, 70, 60, 92, 95], [2, 1, "High", "Low"]),
     card_name: whole("Tequila Sierra"),
+    nationality: "Mexico",
     shirt_number: 666,
   },
   bareOl(-2, "RB", 85, true),
@@ -108,7 +109,7 @@ export const NYTTARSBORD_STARTING: DrinkPlayer[] = [
   bareOl(-8, "CM", 85, false),
   bareOl(-9, "LM", 85, false),
   { ...drink(-10, "Hard Seltzer", "ST", 89, `${DRINKS}/hard-seltzer-iste.webp`, [92, 93, 78, 88, 35, 70], [4, 4, "High", "Low"]), shirt_number: 1 },
-  { ...drink(-11, "Crush", "ST", 93, `${DRINKS}/crush.webp`, [88, 86, 74, 90, 30, 62], [3, 5, "High", "Low"]), shirt_number: 21 },
+  { ...drink(-11, "Crush", "ST", 93, `${DRINKS}/crush.webp`, [88, 86, 74, 90, 30, 62], [3, 5, "High", "Low"]), shirt_number: 21, nationality: "Jamaica" },
 ]
 
 export const NYTTARSBORD_SUBSTITUTES: DrinkPlayer[] = [

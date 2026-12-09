@@ -101,7 +101,7 @@ export function NyttarsbordMatch() {
             </p>
             <p className="text-sm sm:text-base text-gray-400">Oh, and there will be good food too.
             </p>
-            <p className="text-xs text-gray-500">Maybe there will be a futsal turney against the Old Boys also?</p>
+            <p className="text-xs text-gray-500">Maybe there even will be a futsal turney against the Old Boys also?</p>
             <div className="pt-2">
               <Link
                 href="/lineup"
