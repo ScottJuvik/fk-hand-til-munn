@@ -51,7 +51,7 @@ export default async function RootLayout({
 
   return (
     // The intro script adds an attribute to <html> before React hydrates.
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={CHRISTMAS_THEME_ENABLED ? "christmas" : undefined} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_SEEN_SCRIPT }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }} />

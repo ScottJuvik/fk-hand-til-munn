@@ -3,7 +3,16 @@
 import { useId } from "react"
 
 // Santa hat drawn as an SVG (used on the club logos).
-export function SantaHatSvg({ className, style }: { className?: string; style?: React.CSSProperties }) {
+export function SantaHatSvg({
+  className,
+  style,
+  blue = false,
+}: {
+  className?: string
+  style?: React.CSSProperties
+  // A blue nisse hat instead of Santa's red one
+  blue?: boolean
+}) {
   // Unique gradient ids: two hats are on the page (one hidden per breakpoint),
   // and a shared id would resolve to the hidden one and paint nothing.
   const id = useId().replace(/:/g, "")
@@ -13,8 +22,8 @@ export function SantaHatSvg({ className, style }: { className?: string; style?: 
     <svg viewBox="0 0 120 100" className={className} style={style} aria-hidden="true">
       <defs>
         <linearGradient id={red} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#e53935" />
-          <stop offset="1" stopColor="#9b1111" />
+          <stop offset="0" stopColor={blue ? "#2f7be0" : "#e53935"} />
+          <stop offset="1" stopColor={blue ? "#0f3a8a" : "#9b1111"} />
         </linearGradient>
         <radialGradient id={fur} cx="0.4" cy="0.35" r="0.8">
           <stop offset="0" stopColor="#ffffff" />
@@ -120,6 +129,43 @@ export function HeroSantaBeard() {
                 // Tilted with his head, pivoting on the mouth
                 transform: `rotate(${beard.rotate}deg)`,
                 transformOrigin: "50% 30.8%",
+              }}
+            />
+          </CoverBox>
+        )
+      })}
+    </>
+  )
+}
+
+// A blue nisse hat on Steffen Even, the bearded player on the right of the
+// hero photo. The fur band sits on his hairline; tilted with his head.
+// Measured on the photos in public/images/home (16x9: hairline at about
+// x 1564-1631, y 157 px; 16x10: x 1486-1551, y 230 px).
+const HERO_NISSE_HAT = {
+  "16x9": { aspect: 1672 / 941, left: 93.0, top: 11.2, width: 5.02, rotate: -8 },
+  "16x10": { aspect: 1586 / 992, left: 93.06, top: 18.0, width: 5.3, rotate: -8 },
+} as const
+
+export function HeroNisseHat() {
+  return (
+    <>
+      {(["16x9", "16x10"] as const).map((key) => {
+        const hat = HERO_NISSE_HAT[key]
+        // Same breakpoint as the <picture> source switch in app/page.tsx
+        const visibility =
+          key === "16x10" ? "hidden [@media(max-aspect-ratio:17/10)]:block" : "block [@media(max-aspect-ratio:17/10)]:hidden"
+        return (
+          <CoverBox key={key} aspect={hat.aspect} className={visibility}>
+            <SantaHatSvg
+              blue
+              className="absolute drop-shadow-[0_2px_3px_rgba(0,0,0,0.35)]"
+              style={{
+                left: `${hat.left}%`,
+                top: `${hat.top}%`,
+                width: `${hat.width}%`,
+                transform: `rotate(${hat.rotate}deg)`,
+                transformOrigin: "50% 83%",
               }}
             />
           </CoverBox>

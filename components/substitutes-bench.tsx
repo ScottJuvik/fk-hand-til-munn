@@ -59,11 +59,6 @@ export function SubstitutesBench({ substitutes, totalSlots = 7 }: SubstitutesBen
             ></div>
           ))}
 
-          {/* "RES" Vertical Label - Now fills the entire div height */}
-          <div className="relative w-8 h-full shrink-0 bg-gray-900 text-white flex items-start justify-center p-1 z-30">
-            <span className="absolute transform -rotate-90 origin-center text-sm font-bold tracking-widest uppercase whitespace-nowrap pt-2">RES</span>
-          </div>
-
         </div>
         
       </div>

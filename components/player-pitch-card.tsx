@@ -13,6 +13,7 @@ import { getCardTheme, cardThemeDialogStyle, CardThemeShine, CARD_THEME_DIALOG_C
 
 // Same dark brown as the text on the full-size cards.
 const MINI_CARD_TEXT = "#2D2410"
+const DRINK_CARD = "/images/christmas/drink-card-mini.webp"
 
 interface PlayerPitchCardProps {
   player: PlayerWithStats
@@ -27,11 +28,16 @@ export function PlayerPitchCard({ player, showMainAttributes = false }: PlayerPi
   // Squad players get the minicard for their rating tier. Icons keep their
   // own card, since there are no mini versions of the icon cards.
   const useMiniCard = !player.is_icon
-  const miniCardName = formatShortPlayerName(player.name, player.nickname)
+  // Drinks in the Nyttårsbord lineup can have a shorter name for the card (lib/nyttarsbord-lineup.ts).
+  const cardName = (player as PlayerWithStats & { card_name?: string }).card_name
+  const miniCardName = cardName ?? formatShortPlayerName(player.name, player.nickname)
   const cardTheme = getCardTheme(getPlayerCardImage(player))
   // A squad player's special card, if it has a mini version, replaces the rating tier card.
   const specialMiniCard = getSpecialMiniCard(player)
-  const miniCardSrc = specialMiniCard?.image ?? getMiniCardForRating(player.rating)
+  // A drink in the Nyttårsbord lineup (lib/nyttarsbord-lineup.ts): its picture
+  // stands on a gold card with the player silhouette painted out.
+  const drinkImage = (player as PlayerWithStats & { drink_image?: string }).drink_image
+  const miniCardSrc = drinkImage ? DRINK_CARD : (specialMiniCard?.image ?? getMiniCardForRating(player.rating))
   const miniCardText = specialMiniCard?.textColor ?? MINI_CARD_TEXT
 
   return (
@@ -54,6 +60,13 @@ export function PlayerPitchCard({ player, showMainAttributes = false }: PlayerPi
                 alt={player.name}
                 className="absolute inset-0 w-full h-full object-contain"
               />
+              {drinkImage && (
+                <img
+                  src={drinkImage}
+                  alt=""
+                  className="absolute left-[22%] top-[14%] h-[52%] w-[56%] object-contain drop-shadow-[0_2px_2px_rgba(0,0,0,0.35)]"
+                />
+              )}
               {showMainAttributes && (
                 <>
                   <div className="absolute top-[19%] left-[14%] font-bold text-sm leading-none z-10" style={{ color: miniCardText }}>
@@ -143,7 +156,7 @@ export function PlayerPitchCard({ player, showMainAttributes = false }: PlayerPi
         {/* Same width as the Players page dialog; no padding here since the stats inside pad themselves */}
         <DialogContent className={`max-w-4xl p-0 ${CARD_THEME_DIALOG_CLASS} ${cardTheme.dark ? DARK_THEME_DIALOG_CLASS : ""}`} style={cardThemeDialogStyle(cardTheme)}>
           <CardThemeShine theme={cardTheme} />
-          <PlayerCardDetailedStats player={player} badgeStyle={{ ...cardTheme.badge, borderColor: cardTheme.border }} dark={cardTheme.dark} />
+          <PlayerCardDetailedStats player={player} badgeStyle={{ ...cardTheme.badge, borderColor: cardTheme.border }} dark={cardTheme.dark} photoSrc={drinkImage} />
         </DialogContent>
       </Dialog>
     </>

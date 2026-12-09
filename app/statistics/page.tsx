@@ -7,6 +7,7 @@ import { getLeagueOptions, getLeagueStatistics } from "@/actions/public-data"
 import { ArrowUpDown, Crown, Search, X } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { XMAS_SKY } from "@/lib/christmas"
 
 // Define the player statistics type
 type PlayerStatistics = {
@@ -231,7 +232,7 @@ export default function StatisticsPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-100 py-12">
+      <div className={`min-h-screen bg-gray-100 py-12 ${XMAS_SKY}`}>
         <div className="container mx-auto px-4">
           <div className="flex justify-center items-center h-64">
             <div className="text-lg text-red-500">{error}</div>
@@ -242,7 +243,7 @@ export default function StatisticsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 py-12">
+    <div className={`min-h-screen bg-gray-100 py-12 ${XMAS_SKY}`}>
       <div className="container mx-auto px-4">
         <h1 className="mb-8 text-3xl font-bold">Player Statistics</h1>
 

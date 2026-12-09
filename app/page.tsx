@@ -18,11 +18,13 @@ import { ValueCard } from "@/components/value-card";
 import { calculateCleanSheets } from "@/utils/calculate-clean-sheets";
 import { CHRISTMAS_THEME_ENABLED } from "@/lib/christmas";
 import { ReindeerSleigh } from "@/components/christmas/reindeer-sleigh";
-import { HeroSantaBeard, SantaHatSvg } from "@/components/christmas/santa-hat";
+import { HeroSantaBeard, HeroNisseHat, SantaHatSvg } from "@/components/christmas/santa-hat";
 import { HangingOrnaments } from "@/components/christmas/hanging-ornaments";
 import { ChristmasGreeting } from "@/components/christmas/christmas-greeting";
-import { SnowDrift } from "@/components/christmas/snow-drift";
-import { Holly } from "@/components/christmas/holly";
+import { TwilightStars, Treeline } from "@/components/christmas/blatime";
+import { SleighCrashIntro } from "@/components/christmas/sleigh-crash-intro";
+import { SideDecor } from "@/components/christmas/side-decor";
+import { SignHeading, LightsHeading } from "@/components/christmas/festive-heading";
 import { TrophyThief } from "@/components/christmas/trophy-thief";
 import { HeroElf } from "@/components/christmas/hero-elf";
 import { HeroMrsClaus } from "@/components/christmas/hero-mrs-claus";
@@ -138,7 +140,11 @@ export default function HomePage() {
 
   return (
     <>
-      <IntroSplash ready={!isLoading} onFinish={() => setIntroDone(true)} />
+      {CHRISTMAS_THEME_ENABLED ? (
+        <SleighCrashIntro ready={!isLoading} onFinish={() => setIntroDone(true)} />
+      ) : (
+        <IntroSplash ready={!isLoading} onFinish={() => setIntroDone(true)} />
+      )}
       {/* Waits for the splash, so it slides in over the page rather than behind it. */}
       <NewArticleNotice articles={newsArticles} enabled={introDone && !isLoading} />
       <div className="flex flex-col min-h-screen">
@@ -161,6 +167,7 @@ export default function HomePage() {
               />
             </picture>
             {CHRISTMAS_THEME_ENABLED && <HeroSantaBeard />}
+            {CHRISTMAS_THEME_ENABLED && <HeroNisseHat />}
             {CHRISTMAS_THEME_ENABLED && <HeroElf />}
             {CHRISTMAS_THEME_ENABLED && <HeroMrsClaus />}
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/40 to-black" />
@@ -228,26 +235,35 @@ export default function HomePage() {
           </section>
         )}
 
+        {/* With the Christmas theme, the next three sections share one
+            "blåtime" twilight sky (see .blatime in globals.css) */}
+        <div className={CHRISTMAS_THEME_ENABLED ? "blatime relative text-white" : undefined}>
+        {CHRISTMAS_THEME_ENABLED && <TwilightStars />}
         <section className="relative py-16 bg-gray-50">
-          {CHRISTMAS_THEME_ENABLED && <SnowDrift fill="#f9fafb" />}
-          <div className="container mx-auto px-4">
-            <h2 className="flex items-center justify-center gap-3 text-3xl font-bold text-center mb-12">
-              {CHRISTMAS_THEME_ENABLED && <Holly />}
-              UPCOMING MATCH
-              {CHRISTMAS_THEME_ENABLED && <Holly flip />}
-            </h2>
+          {CHRISTMAS_THEME_ENABLED && <SideDecor side="left" top="top-24" />}
+          <div className="relative container mx-auto px-4">
+            {CHRISTMAS_THEME_ENABLED ? (
+              <SignHeading>UPCOMING MATCH</SignHeading>
+            ) : (
+              <h2 className="text-3xl font-bold text-center mb-12">
+                UPCOMING MATCH
+              </h2>
+            )}
             <UpcomingMatch teamId={1} />
           </div>
         </section>
 
         {/* League Tables Section */}
-        <section className="py-16 bg-gray-100">
-          <div className="container mx-auto px-4">
-            <h2 className="flex items-center justify-center gap-3 text-3xl font-bold text-center mb-12">
-              {CHRISTMAS_THEME_ENABLED && <Holly />}
-              LEAGUE TABLES
-              {CHRISTMAS_THEME_ENABLED && <Holly flip />}
-            </h2>
+        <section className="relative py-16 bg-gray-100">
+          {CHRISTMAS_THEME_ENABLED && <SideDecor side="right" top="top-2" />}
+          <div className="relative container mx-auto px-4">
+            {CHRISTMAS_THEME_ENABLED ? (
+              <LightsHeading>LEAGUE TABLES</LightsHeading>
+            ) : (
+              <h2 className="text-3xl font-bold text-center mb-12">
+                LEAGUE TABLES
+              </h2>
+            )}
 
             {leagues.length > 0 && (
               <EnhancedLeagueCarousel
@@ -260,20 +276,28 @@ export default function HomePage() {
         </section>
 
         {/* News Section */}
-        <section className="py-16 bg-white">
-          <div className="container mx-auto px-4">
+        <section className="relative py-16 bg-white">
+          {CHRISTMAS_THEME_ENABLED && <SideDecor branch={false} />}
+          <div className="relative container mx-auto px-4">
             <NewsCarousel articles={newsArticles} />
           </div>
         </section>
 
+        {CHRISTMAS_THEME_ENABLED && <Treeline />}
+        </div>
+
         {/* Values Section */}
-        <section id="about" className="py-16 bg-white">
+        <section id="about" className={`py-16 ${CHRISTMAS_THEME_ENABLED ? "bg-[#0f271c] text-white" : "bg-white"}`}>
           <div className="container mx-auto px-4">
-            <h2 className="flex items-center justify-center gap-8 text-3xl font-bold text-center mb-12">
-              {CHRISTMAS_THEME_ENABLED ? <Holly /> : <span className="h-[2px] w-[26px] bg-black/80" />}
-              OUR VALUES
-              {CHRISTMAS_THEME_ENABLED ? <Holly flip /> : <span className="h-[2px] w-[26px] bg-black/80" />}
-            </h2>
+            {CHRISTMAS_THEME_ENABLED ? (
+              <LightsHeading>OUR VALUES</LightsHeading>
+            ) : (
+              <h2 className="flex items-center justify-center gap-8 text-3xl font-bold text-center mb-12">
+                <span className="h-[2px] w-[26px] bg-black/80" />
+                OUR VALUES
+                <span className="h-[2px] w-[26px] bg-black/80" />
+              </h2>
+            )}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <ValueCard
                 href="/about"

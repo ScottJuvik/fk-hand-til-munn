@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { SegmentedControl } from "@/components/ui/segmented-control"
 import Loading from "./loading"
+import { XMAS_SKY } from "@/lib/christmas"
 import {
   Dialog,
   DialogContent,
@@ -216,7 +217,7 @@ export default function PlayersPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 pb-12">
+    <div className={`min-h-screen bg-gray-100 pb-12 ${XMAS_SKY}`}>
       {totwPlayer && <TotwReveal player={totwPlayer} />}
 
       <Dialog open={missingCard !== null} onOpenChange={(open) => !open && setMissingCard(null)}>

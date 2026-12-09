@@ -4,7 +4,8 @@ import { useId } from "react"
 import { CoverBox } from "@/components/christmas/santa-hat"
 
 // The player in the front left of the hero photo, dressed as Mrs. Claus:
-// a curly white wig with a bun, and a red dress with white fur trim.
+// a curly white wig with a bun, a red dress with white fur trim, and a
+// Hansa Julebrus raised in their fist.
 
 // Wig: his face sits in the opening, centred at (45, 55) of the 100 x 110
 // drawing, with the top of his head at about y = 15.
@@ -107,18 +108,35 @@ function DressSvg({ style }: { style: React.CSSProperties }) {
 
 // Positions on the two hero photos, in % of the photo. Measured from the
 // images in public/images/home.
+// The bottle stands in Siggi's raised fist, its base over the top half of
+// the fist (16x9 fist: x 48-85, y 284-314 px; 16x10: x 46-79, y 358-387 px).
 const MRS_CLAUS = {
   "16x9": {
     aspect: 1672 / 941,
     dress: { left: -0.6, top: 47.6, width: 10.17 },
     wig: { left: -0.42, top: 37.2, width: 5.98 },
+    bottle: { left: 2.93, top: 20.1, width: 1.79 },
   },
   "16x10": {
     aspect: 1586 / 992,
     dress: { left: -0.56, top: 52.2, width: 9.54 },
     wig: { left: -0.13, top: 43.45, width: 5.61 },
+    bottle: { left: 2.9, top: 26.3, width: 1.89 },
   },
 } as const
+
+// A Hansa Julebrus held up in the fist, shown whole.
+function JulebrusBottle({ style }: { style: React.CSSProperties }) {
+  return (
+    <img
+      src="/images/christmas/hansa-julebrus.webp"
+      alt=""
+      aria-hidden="true"
+      className="absolute drop-shadow-[0_2px_3px_rgba(0,0,0,0.4)]"
+      style={{ ...style, transform: "rotate(-4deg)", transformOrigin: "50% 100%" }}
+    />
+  )
+}
 
 export function HeroMrsClaus() {
   return (
@@ -132,6 +150,7 @@ export function HeroMrsClaus() {
           <CoverBox key={key} aspect={p.aspect} className={visibility}>
             <DressSvg style={{ left: `${p.dress.left}%`, top: `${p.dress.top}%`, width: `${p.dress.width}%` }} />
             <WigSvg style={{ left: `${p.wig.left}%`, top: `${p.wig.top}%`, width: `${p.wig.width}%` }} />
+            <JulebrusBottle style={{ left: `${p.bottle.left}%`, top: `${p.bottle.top}%`, width: `${p.bottle.width}%` }} />
           </CoverBox>
         )
       })}
